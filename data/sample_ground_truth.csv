@@ -1,0 +1,8 @@
+profile_id,scheme_id,expected_status,decisive_conditions
+P001,SCH-01,eligible,SCH-01-C1|SCH-01-C2|SCH-01-C3
+P001,SCH-02,eligible,SCH-02-C1|SCH-02-C2|SCH-02-C3|SCH-02-C4
+P001,SCH-03,not_eligible,SCH-03-C3
+P002,SCH-01,not_eligible,SCH-01-C1
+P002,SCH-02,not_eligible,SCH-02-C1
+P003,SCH-01,undetermined,
+P003,SCH-02,undetermined,

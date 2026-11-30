@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Outputs and real data (never commit applicant data)
+results/
+data/real_*.csv
+data/applicants*.csv
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

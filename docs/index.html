@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scheme Eligibility Advisor | Know what you qualify for, and why</title>
+  <meta name="description" content="Check which government schemes you may qualify for, with the clear reason behind every result." />
+  <meta name="theme-color" content="#0a1f3d" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <a class="skip-link" href="#check">Skip to the eligibility form</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Scheme Eligibility Advisor home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2 2 7v2h20V7L12 2zm-8 8v8h3v-6h2v6h4v-6h2v6h3v-8H4zm-2 10v2h20v-2H2z"/></svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Scheme Eligibility</span>
+          <span class="brand-sub">Advisor</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#about">About</a>
+        <a class="btn btn-gold btn-sm" href="#check">Check now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">For marginalised entrepreneurs</p>
+          <h1 class="hero-title">Find the support you qualify for, <em>and see exactly why.</em></h1>
+          <p class="hero-lead">Answer a few questions. Every scheme is marked eligible, undetermined, or not eligible, and each result shows the condition that decided it.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold btn-lg" href="#check">Start your check
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M5 12h12l-5-5 1.4-1.4L21 12l-7.6 6.4L12 17l5-5H5z"/></svg>
+            </a>
+            <button class="btn btn-ghost-light btn-lg" type="button" id="hero-sample">Try a sample profile</button>
+          </div>
+          <ul class="trust-row" aria-label="Key points">
+            <li>No sign-up</li>
+            <li>Nothing leaves your browser</li>
+            <li>Missing data is never guessed</li>
+          </ul>
+        </div>
+
+        <aside class="hero-visual reveal" aria-label="Example result">
+          <div class="preview-card">
+            <p class="preview-label">Example result</p>
+            <div class="preview-row preview-eligible">
+              <span class="preview-name">Entrepreneur Grant</span>
+              <span class="pill pill-eligible">Eligible</span>
+            </div>
+            <div class="preview-row preview-undetermined">
+              <span class="preview-name">Women Enterprise Loan</span>
+              <span class="pill pill-undetermined">Undetermined</span>
+            </div>
+            <div class="preview-row preview-not">
+              <span class="preview-name">Skill Training Support</span>
+              <span class="pill pill-not">Not eligible</span>
+            </div>
+            <div class="preview-why">
+              <span class="why-dot"></span>
+              <p>Why? <strong>Annual income must be at most ₹3,00,000.</strong> You gave ₹4,20,000.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">How it works</p>
+          <h2>Three steps to a clear answer</h2>
+        </div>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-num">01</span>
+            <h3>Enter your details</h3>
+            <p>Age, income, category, gender, state and enterprise status. Leave anything you are unsure of blank.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">02</span>
+            <h3>Check every scheme</h3>
+            <p>The advisor tests each scheme's conditions and asks you for any detail that would change the result.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">03</span>
+            <h3>Understand the reason</h3>
+            <p>Open any result to see each condition, what you provided, and the clause it comes from.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ CHECKER ============ -->
+    <section class="section section-tinted" id="check">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Eligibility check</p>
+          <h2>Check your eligibility</h2>
+          <p class="muted">Takes about a minute. Your details stay in your browser.</p>
+        </div>
+
+        <div class="layout">
+          <!-- Form -->
+          <section class="card form-card reveal" aria-labelledby="form-title">
+            <div class="card-head">
+              <h3 id="form-title" class="card-title">Your details</h3>
+              <button class="link-btn" type="button" id="sample-btn">Load sample</button>
+            </div>
+
+            <div class="progress" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
+            <p class="progress-text small muted" id="progress-text" aria-live="polite">0 of 6 details added</p>
+
+            <form id="profile-form" novalidate>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="age">Age</label>
+                  <input id="age" name="age" type="number" min="0" max="120" step="1" inputmode="numeric" placeholder="e.g. 25" />
+                </div>
+                <div class="field">
+                  <label for="income">Annual household income (&#8377;)</label>
+                  <input id="income" name="income" type="number" min="0" step="1000" inputmode="numeric" placeholder="e.g. 250000" />
+                </div>
+                <div class="field">
+                  <label for="category">Social category</label>
+                  <select id="category" name="category">
+                    <option value="">Select</option>
+                    <option>General</option><option>SC</option><option>ST</option><option>OBC</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="gender">Gender</label>
+                  <select id="gender" name="gender">
+                    <option value="">Select</option>
+                    <option>Female</option><option>Male</option><option>Other</option>
+                  </select>
+                </div>
+                <div class="field field-wide">
+                  <label for="state">State / Union Territory</label>
+                  <select id="state" name="state">
+                    <option value="">Select</option>
+                    <option>Punjab</option><option>Haryana</option><option>Delhi</option><option>Uttar Pradesh</option><option>Other</option>
+                  </select>
+                </div>
+                <fieldset class="field field-wide">
+                  <legend>Is your enterprise registered?</legend>
+                  <div class="segmented" role="radiogroup">
+                    <label><input type="radio" name="registered" value="" checked /><span>Not sure</span></label>
+                    <label><input type="radio" name="registered" value="yes" /><span>Yes</span></label>
+                    <label><input type="radio" name="registered" value="no" /><span>No</span></label>
+                  </div>
+                </fieldset>
+              </div>
+
+              <details class="baseline">
+                <summary>Compare with a single-scheme checklist</summary>
+                <div class="field">
+                  <label for="baseline-scheme">Scheme to check</label>
+                  <select id="baseline-scheme"><option value="">Skip</option></select>
+                </div>
+                <p class="muted small">The checklist gives only a yes or no answer, with no reasons. It is shown for comparison.</p>
+              </details>
+
+              <p class="form-error" id="form-error" role="alert" hidden></p>
+
+              <div class="form-actions">
+                <button class="btn btn-primary btn-block" type="submit">Check eligibility</button>
+                <button class="btn btn-ghost" type="reset" id="reset-btn">Clear</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Results -->
+          <section class="results" aria-live="polite" aria-labelledby="results-title">
+            <div id="empty-state" class="card empty-state reveal">
+              <div class="empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4-6.3 6.3z"/></svg>
+              </div>
+              <h2 id="results-title" class="card-title">Your results will appear here</h2>
+              <p class="muted">Fill in your details and press <strong>Check eligibility</strong>. Each scheme will be marked as eligible, undetermined, or not eligible, with the reason shown.</p>
+            </div>
+
+            <div id="results" hidden>
+              <div class="results-head card">
+                <div class="summary" id="summary"></div>
+                <div class="toolbar">
+                  <div class="tabs" role="tablist" aria-label="Filter results" id="filter-tabs">
+                    <button role="tab" type="button" data-filter="all" aria-selected="true">All</button>
+                    <button role="tab" type="button" data-filter="eligible" aria-selected="false">Eligible</button>
+                    <button role="tab" type="button" data-filter="undetermined" aria-selected="false">Undetermined</button>
+                    <button role="tab" type="button" data-filter="not_eligible" aria-selected="false">Not eligible</button>
+                  </div>
+                  <div class="tool-actions">
+                    <button class="btn btn-ghost btn-sm" type="button" id="toggle-all">Expand all</button>
+                    <button class="btn btn-ghost btn-sm" type="button" id="copy-btn">Copy summary</button>
+                    <button class="btn btn-ghost btn-sm" type="button" id="print-btn">Save as PDF</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="baseline-result" class="card baseline-result" hidden></div>
+              <div id="scheme-list" class="scheme-list"></div>
+              <p class="no-match muted" id="no-match" hidden>No schemes in this group.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="reveal">
+          <p class="eyebrow">About this tool</p>
+          <h2>Built for clarity, not guesswork</h2>
+          <p class="muted lead-small">Scheme rules are often scattered across long documents. This advisor brings them together and explains every decision in plain language.</p>
+        </div>
+        <div class="feature-list">
+          <div class="feature reveal">
+            <h3>Transparent decisions</h3>
+            <p>Every result traces back to a specific condition and its source clause.</p>
+          </div>
+          <div class="feature reveal">
+            <h3>Honest about gaps</h3>
+            <p>If a detail is missing, the advisor asks for it instead of assuming an answer.</p>
+          </div>
+          <div class="feature reveal">
+            <h3>Private by design</h3>
+            <p>Calculations run in your browser. Nothing you type is sent to a server.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="disclaimer">The eligibility rules in this demo are examples and are not official criteria. This tool helps applicants understand their position. It does not replace the decision of the administering authority.</p>
+      <p class="small">Built as part of CA-1 Group G8, Lovely Professional University.</p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="to-top" type="button" aria-label="Back to top" hidden>
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 8l-7 7 1.4 1.4L12 10.8l5.6 5.6L19 15z"/></svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

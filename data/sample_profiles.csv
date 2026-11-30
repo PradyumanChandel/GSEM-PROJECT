@@ -1,0 +1,4 @@
+profile_id,age,annual_household_income,social_category,gender,state,enterprise_registered
+P001,25,250000,SC,Female,Punjab,true
+P002,17,250000,General,Male,Delhi,false
+P003,30,,OBC,Female,Haryana,

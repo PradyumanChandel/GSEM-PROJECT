@@ -1,0 +1,35 @@
+{
+  "version": "0.1-example",
+  "note": "ILLUSTRATIVE RULES. Replace with conditions transcribed from official guidelines and record the clause for each condition.",
+  "schemes": [
+    {
+      "id": "SCH-01",
+      "name": "Example Entrepreneur Grant",
+      "conditions": [
+        {"id": "SCH-01-C1", "field": "age", "op": ">=", "value": 18, "mandatory": true, "clause": "Eligibility cl. 1(a)"},
+        {"id": "SCH-01-C2", "field": "annual_household_income", "op": "<=", "value": 300000, "mandatory": true, "clause": "Eligibility cl. 2(a)"},
+        {"id": "SCH-01-C3", "field": "social_category", "op": "in", "value": ["sc", "st", "obc"], "mandatory": true, "clause": "Eligibility cl. 2(b)"},
+        {"id": "SCH-01-C4", "field": "enterprise_registered", "op": "==", "value": true, "mandatory": false, "clause": "Eligibility cl. 3"}
+      ]
+    },
+    {
+      "id": "SCH-02",
+      "name": "Example Women Enterprise Loan",
+      "conditions": [
+        {"id": "SCH-02-C1", "field": "gender", "op": "==", "value": "female", "mandatory": true, "clause": "Eligibility cl. 1(b)"},
+        {"id": "SCH-02-C2", "field": "age", "op": ">=", "value": 21, "mandatory": true, "clause": "Eligibility cl. 1(c)"},
+        {"id": "SCH-02-C3", "field": "state", "op": "in", "value": ["punjab", "haryana"], "mandatory": true, "clause": "Eligibility cl. 2"},
+        {"id": "SCH-02-C4", "field": "annual_household_income", "op": "<=", "value": 800000, "mandatory": true, "clause": "Eligibility cl. 3"}
+      ]
+    },
+    {
+      "id": "SCH-03",
+      "name": "Example Skill Development Support",
+      "conditions": [
+        {"id": "SCH-03-C1", "field": "age", "op": ">=", "value": 18, "mandatory": true, "clause": "Eligibility cl. 1"},
+        {"id": "SCH-03-C2", "field": "annual_household_income", "op": "<=", "value": 500000, "mandatory": true, "clause": "Eligibility cl. 2"},
+        {"id": "SCH-03-C3", "field": "enterprise_registered", "op": "==", "value": false, "mandatory": false, "clause": "Eligibility cl. 4 (applicants not yet registered)"}
+      ]
+    }
+  ]
+}
